@@ -29,9 +29,10 @@ case "$(uname -s)" in
 esac
 
 if [ -n "$TYPE" ]; then
-  EXTRA=""
-  [ "$TYPE" = exe ] && EXTRA="--win-shortcut --win-menu --win-dir-chooser"
-  [ "$TYPE" = deb ] && EXTRA="--linux-shortcut"
+  case "$TYPE" in dmg) ICON=icns ;; exe) ICON=ico ;; *) ICON=png ;; esac
+  EXTRA="--icon res/icon/icon.$ICON"
+  [ "$TYPE" = exe ] && EXTRA="$EXTRA --win-shortcut --win-menu --win-dir-chooser"
+  [ "$TYPE" = deb ] && EXTRA="$EXTRA --linux-shortcut"
   # shellcheck disable=SC2086
   jpackage --type "$TYPE" --name "$NAME" --app-version "$VERSION" \
     --input dist/stage --main-jar "$JAR" --main-class src.main.Main \

@@ -56,6 +56,14 @@ public final class DragonSmashBall extends JFrame {
     public DragonSmashBall(AudioBus audio) {
         super("Dragon Smash Ball Z");
         this.audio=audio;
+        var icon=getClass().getResource("/res/icon/icon.png");
+        if(icon!=null) {
+            var image=Toolkit.getDefaultToolkit().getImage(icon);
+            setIconImage(image);
+            // Dock trên macOS khi chạy bằng java -jar; bản đóng gói đã có icon riêng
+            if(Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))
+                Taskbar.getTaskbar().setIconImage(image);
+        }
         setContentPane(screens);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         addWindowFocusListener(new WindowAdapter() {
